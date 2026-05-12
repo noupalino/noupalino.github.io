@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Расписание занятий по группам, нечётная и чётная неделя." />
+  <title>Расписание — Бишкекский городской колледж</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="header-inner container-wide">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true">К</span>
+        <span class="logo-text">
+          <strong>Бишкекский городской колледж</strong>
+          <small>информационные технологии и дизайн</small>
+        </span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="programs.html">Направления</a>
+        <a href="news.html">Новости</a>
+        <a href="schedule.html" class="is-active">Расписание</a>
+        <a href="abiturientam.html">Абитуриентам</a>
+        <a href="sveden.html">Сведения</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero page-hero--photo page-hero--schedule">
+    <div class="container-wide">
+      <p class="breadcrumb"><a href="index.html">Главная</a> / Расписание</p>
+      <p class="section-kicker">Учебный процесс</p>
+      <h1>Расписание занятий</h1>
+      <p>Выберите группу и тип недели. При расхождении с объявлением старосты ориентируйтесь на доску деканата и личный кабинет.</p>
+    </div>
+  </div>
+
+  <main class="section" style="padding-top: 2rem;">
+    <div class="container-wide">
+      <header class="section-head">
+        <p class="section-kicker">Пары по неделе</p>
+        <h2>Расписание в реальном времени</h2>
+        <p>Данные учебного года — демонстрационный пример для проекта. В продакшене сюда подключают экспорт из деканата.</p>
+      </header>
+      <div class="schedule-toolbar">
+        <label class="field">
+          <span class="field-label">Группа</span>
+          <select id="group-select" class="select" aria-label="Выбор группы"></select>
+        </label>
+        <div class="week-switch" role="tablist" aria-label="Тип недели">
+          <button type="button" class="week-btn is-active" data-week="odd" role="tab" aria-selected="true">Нечётная</button>
+          <button type="button" class="week-btn" data-week="even" role="tab" aria-selected="false">Чётная</button>
+        </div>
+      </div>
+      <div class="schedule-wrap">
+        <table class="schedule-table" id="schedule-table">
+          <caption class="visually-hidden">Расписание пар по дням недели</caption>
+          <thead>
+            <tr>
+              <th scope="col">Время</th>
+              <th scope="col">Понедельник</th>
+              <th scope="col">Вторник</th>
+              <th scope="col">Среда</th>
+              <th scope="col">Четверг</th>
+              <th scope="col">Пятница</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-body"></tbody>
+        </table>
+      </div>
+      <p class="schedule-note" id="schedule-note"></p>
+
+      <header class="section-head" style="margin-top: 3rem;">
+        <p class="section-kicker">Сессия</p>
+        <h2>Зачётная неделя (пример)</h2>
+        <p>Точные даты и аудитории публикуются в личном кабинете и на стенде учебного отдела.</p>
+      </header>
+      <div class="schedule-wrap">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th scope="col">Дата</th>
+              <th scope="col">Группа</th>
+              <th scope="col">Предмет</th>
+              <th scope="col">Форма</th>
+              <th scope="col">Аудитория</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>14.04.2026</td>
+              <td>ПИ-1-23</td>
+              <td>Базы данных</td>
+              <td>Зачёт</td>
+              <td>412</td>
+            </tr>
+            <tr>
+              <td>15.04.2026</td>
+              <td>ПИ-1-20</td>
+              <td>ОС и среды</td>
+              <td>Зачёт</td>
+              <td>301</td>
+            </tr>
+            <tr>
+              <td>16.04.2026</td>
+              <td>Дизайн-22</td>
+              <td>Композиция</td>
+              <td>Зачёт с защитой</td>
+              <td>М2</td>
+            </tr>
+            <tr>
+              <td>17.04.2026</td>
+              <td>Экономика-31</td>
+              <td>Бухгалтерский учёт</td>
+              <td>Экзамен</td>
+              <td>204</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <section class="lead-strip" aria-labelledby="schedule-lead-title">
+    <div class="container-wide lead-strip-inner">
+      <div>
+        <h2 class="lead-strip-title" id="schedule-lead-title">Нужна справка или перенос?</h2>
+        <p class="lead-strip-text">Учебный отдел и деканаты отвечают на вопросы по допуску, пересдачам и переводу между группами.</p>
+      </div>
+      <div class="lead-strip-actions">
+        <a class="btn btn-primary" href="contacts.html">Контакты подразделений</a>
+        <a class="btn btn-ghost" href="news.html">Объявления</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mega-footer">
+    <div class="container-wide mega-footer-grid">
+      <div class="mega-footer-col mega-footer-brand">
+        <a class="logo mega-footer-logo" href="index.html">
+          <span class="logo-mark" aria-hidden="true">К</span>
+          <span class="logo-text">
+            <strong>Бишкекский городской колледж</strong>
+            <small>официальный сайт</small>
+          </span>
+        </a>
+      </div>
+      <div class="mega-footer-col">
+        <h3>Разделы</h3>
+        <ul>
+          <li><a href="news.html">Новости</a></li>
+          <li><a href="contacts.html">Контакты учебного отдела</a></li>
+          <li><a href="sveden.html">Сведения</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container-wide mega-footer-bottom">
+      <span>© 2026 Бишкекский городской колледж</span>
+      <a href="#top">Наверх</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

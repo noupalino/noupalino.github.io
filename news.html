@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Новости колледжа: учёба, события, объявления администрации." />
+  <title>Новости — Бишкекский городской колледж</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="header-inner container-wide">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true">К</span>
+        <span class="logo-text">
+          <strong>Бишкекский городской колледж</strong>
+          <small>информационные технологии и дизайн</small>
+        </span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="programs.html">Направления</a>
+        <a href="news.html" class="is-active">Новости</a>
+        <a href="schedule.html">Расписание</a>
+        <a href="abiturientam.html">Абитуриентам</a>
+        <a href="sveden.html">Сведения</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero page-hero--photo page-hero--news">
+    <div class="container-wide">
+      <p class="breadcrumb"><a href="index.html">Главная</a> / Новости</p>
+      <p class="section-kicker">Медиацентр</p>
+      <h1>Новости и объявления</h1>
+      <p>Фильтруйте материалы по теме. Полный текст открывается в модальном окне — удобно с телефона. Дни открытых дверей и дедлайны — в ленте и в разделе для абитуриентов.</p>
+    </div>
+  </div>
+
+  <main class="section section-alt" style="padding-top: 2rem;">
+    <div class="container-wide">
+      <header class="section-head">
+        <p class="section-kicker">Лента</p>
+        <h2>Актуальные материалы</h2>
+        <p>Официальные объявления учебного отдела, анонсы мероприятий и заметки о жизни кампуса.</p>
+      </header>
+      <div class="news-filters" role="tablist" aria-label="Фильтр новостей">
+        <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">Все</button>
+        <button type="button" class="filter-btn" data-filter="study" role="tab" aria-selected="false">Учёба</button>
+        <button type="button" class="filter-btn" data-filter="events" role="tab" aria-selected="false">События</button>
+        <button type="button" class="filter-btn" data-filter="admin" role="tab" aria-selected="false">Объявления</button>
+        <button type="button" class="filter-btn" data-filter="sport" role="tab" aria-selected="false">Спорт</button>
+      </div>
+      <div class="news-grid" id="news-full-grid"></div>
+    </div>
+  </main>
+
+  <section class="lead-strip" aria-labelledby="news-lead-title">
+    <div class="container-wide lead-strip-inner">
+      <div>
+        <h2 class="lead-strip-title" id="news-lead-title">Поступление и события</h2>
+        <p class="lead-strip-text">Сроки приёма, документы и день открытых дверей — на главной и в разделе для абитуриентов.</p>
+      </div>
+      <div class="lead-strip-actions">
+        <a class="btn btn-primary" href="index.html#event">День открытых дверей</a>
+        <a class="btn btn-ghost" href="abiturientam.html">Абитуриентам</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-overlay" id="news-modal" role="dialog" aria-modal="true" aria-labelledby="news-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h2 id="news-modal-title"></h2>
+          <p class="modal-meta" id="news-modal-meta"></p>
+        </div>
+        <button type="button" class="modal-close" id="news-modal-close" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-media" id="news-modal-media">
+        <img id="news-modal-image" alt="" width="640" height="200" />
+      </div>
+      <div class="modal-body" id="news-modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="mega-footer">
+    <div class="container-wide mega-footer-grid">
+      <div class="mega-footer-col mega-footer-brand">
+        <a class="logo mega-footer-logo" href="index.html">
+          <span class="logo-mark" aria-hidden="true">К</span>
+          <span class="logo-text">
+            <strong>Бишкекский городской колледж</strong>
+            <small>официальный сайт</small>
+          </span>
+        </a>
+        <p class="mega-footer-lead">Новости публикует пресс-служба и учебный отдел.</p>
+      </div>
+      <div class="mega-footer-col">
+        <h3>Разделы</h3>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="programs.html">Направления</a></li>
+          <li><a href="schedule.html">Расписание</a></li>
+        </ul>
+      </div>
+      <div class="mega-footer-col">
+        <h3>Ещё</h3>
+        <ul>
+          <li><a href="abiturientam.html">Абитуриентам</a></li>
+          <li><a href="sveden.html">Сведения</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container-wide mega-footer-bottom">
+      <span>© 2026 Бишкекский городской колледж</span>
+      <a href="#top">Наверх</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
